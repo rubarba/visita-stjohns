@@ -307,7 +307,7 @@ async function svgText(p) { if (!svgCache[p]) svgCache[p] = await (await fetch(p
 /* ---------- three ---------- */
 const stage = $('#stage');
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer:coarse)').matches ? 1.5 : 2));
 stage.append(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 1100);
@@ -529,7 +529,8 @@ function flare() {
   FLS.forEach((el, i) => { const x = sx + (cx - sx) * FPOS[i] * 2, y = sy + (cy - sy) * FPOS[i] * 2, z = FSZ[i]; el.style.transform = `translate(${x - z / 2}px,${y - z / 2}px)`; el.style.width = el.style.height = z + 'px'; });
 }
 const HIRES = !COARSE && renderer.capabilities.maxTextureSize >= 8192 && Math.max(screen.width, screen.height) * devicePixelRatio > 1600;
-const hiPath = id => 'pano/' + id + (HIRES ? '.jpg' : '_m.jpg');
+let ALTA_SET = null;
+const hiPath = id => 'pano/' + id + (HIRES ? (ALTA_SET && ALTA_SET.has(id) ? '_x.jpg' : '.jpg') : '_m.jpg');
 let MAXQ = false; try { MAXQ = localStorage.getItem('stj-maxq') === '1'; } catch (e) {}
 const CAN_MAX = renderer.capabilities.maxTextureSize >= 8192;
 const maxPath = id => 'pano/' + id + '_x.jpg';
@@ -1257,6 +1258,8 @@ function applyEdits(o) { if (!o) return; if (o.__start && T.scenes[o.__start]) T
 (async () => {
   blobURL('brand/logotipo.png').then(u => { $('#logo').src = u; $('#logo2').src = u; }).catch(() => {});
   T = await (await fetch('visita.json', { cache: 'no-store' })).json();
+  try { const a = await ALTA; if (a) ALTA_SET = new Set(a); } catch (e) {}
+  blobURL(hiPath(location.hash.slice(1) && T.scenes[location.hash.slice(1)] ? location.hash.slice(1) : T.start)).catch(() => {});
   blobURL('thumbs/' + (T.intro || T.start) + '.jpg').then(u => { const b = $('#introBg'); b.style.backgroundImage = `url("${u}")`; b.classList.add('on'); }).catch(() => {});
   try {
     const ls = localStorage.getItem('stj-tour-edits');
