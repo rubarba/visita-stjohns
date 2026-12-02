@@ -1,0 +1,2302 @@
+{
+ "start": "ex_R0010857",
+ "floors": {
+  "p0": {
+   "label": "Piso 0",
+   "map": "mapas/piso_0_geo.svg",
+   "W": 1312,
+   "H": 1600
+  },
+  "p1": {
+   "label": "Piso 1",
+   "map": "mapas/piso_1_geo.svg",
+   "W": 1404,
+   "H": 1600
+  },
+  "p2": {
+   "label": "Piso 2",
+   "map": "mapas/piso_2_geo.svg",
+   "W": 1200,
+   "H": 1600
+  },
+  "ex": {
+   "label": "Exterior",
+   "map": null,
+   "W": 1404,
+   "H": 1600
+  }
+ },
+ "scenes": {
+  "ex_R0010689": {
+   "floor": "ex",
+   "name": "Jardim",
+   "x": 0.3846,
+   "y": 1.05,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "ex_R0010696",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    }
+   ],
+   "name_en": "Garden",
+   "infos": [],
+   "minPitch": -74,
+   "z": 0
+  },
+  "ex_R0010696": {
+   "floor": "ex",
+   "name": "Recreio",
+   "x": 0.5413,
+   "y": 0.9625,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "ex_R0010689",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    }
+   ],
+   "name_en": "Playground",
+   "infos": [],
+   "minPitch": -74,
+   "z": 0
+  },
+  "ex_R0010794": {
+   "floor": "ex",
+   "name": "Jardim",
+   "x": -0.114,
+   "y": 0.35,
+   "yawUp": -34,
+   "links": [
+    {
+     "to": "p1_R0010787",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 131.8,
+     "pitch": -28,
+     "arrive": {
+      "yaw": 25.6,
+      "pitch": -11.5,
+      "fov": 71
+     }
+    },
+    {
+     "to": "p1_R0010612",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": -142.9,
+     "pitch": -12.9
+    }
+   ],
+   "name_en": "Garden",
+   "level": [
+    -0.00994,
+    0.00053,
+    0.01214,
+    0.99988
+   ],
+   "infos": [],
+   "minPitch": -74,
+   "z": 1
+  },
+  "ex_R0010808": {
+   "floor": "ex",
+   "name": "Recreio",
+   "x": 0.584,
+   "y": 0.7875,
+   "yawUp": 79.3,
+   "links": [
+    {
+     "to": "p0_R0010703",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": -38.9,
+     "pitch": -0.5,
+     "size": 0.45,
+     "arrive": {
+      "yaw": -135,
+      "pitch": -14.4,
+      "fov": 75
+     }
+    },
+    {
+     "to": "ex_R0010864",
+     "place": "suspenso",
+     "icon": "drone",
+     "yaw": -46.8,
+     "pitch": 43.4
+    },
+    {
+     "to": "ex_R0010836",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 59.4,
+     "pitch": 5.3,
+     "size": 0.75
+    }
+   ],
+   "name_en": "Playground",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.01229,
+    0.00044,
+    0.00339,
+    0.99992
+   ],
+   "z": 0
+  },
+  "ex_R0010815": {
+   "floor": "ex",
+   "name": "Recreio",
+   "x": 0.3419,
+   "y": -0.1062,
+   "yawUp": -110,
+   "links": [
+    {
+     "to": "p0_R0010759",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 71.5,
+     "pitch": -1.3,
+     "size": 0.65
+    },
+    {
+     "to": "p0_R0010731",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 7.6,
+     "pitch": -0.3,
+     "size": 0.6
+    },
+    {
+     "to": "ex_R0010829",
+     "place": "suspenso",
+     "icon": "recreio",
+     "yaw": -72.3,
+     "pitch": 2.6,
+     "size": 0.5
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "drone",
+     "yaw": -62.9,
+     "pitch": 30.4,
+     "size": 0.65
+    }
+   ],
+   "name_en": "Playground",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    0.00234,
+    -0.00065,
+    0.00843,
+    0.99996
+   ],
+   "sun": {
+    "yaw": -118.9,
+    "pitch": 43.5
+   },
+   "z": 0
+  },
+  "ex_R0010822": {
+   "floor": "ex",
+   "name": "Parque infantil",
+   "x": 0.8405,
+   "y": -0.05,
+   "yawUp": -117.8,
+   "links": [
+    {
+     "to": "ex_R0010829",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Play park",
+   "infos": [],
+   "minPitch": -74,
+   "z": 0
+  },
+  "ex_R0010829": {
+   "floor": "ex",
+   "name": "Parque infantil",
+   "x": 0.7336,
+   "y": -0.1375,
+   "yawUp": -69.6,
+   "links": [
+    {
+     "to": "ex_R0010822",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "ex_R0010836",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    },
+    {
+     "to": "ex_R0010815",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": 114.9,
+      "pitch": -5.7,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Play park",
+   "infos": [],
+   "minPitch": -74,
+   "z": 0
+  },
+  "ex_R0010836": {
+   "floor": "ex",
+   "name": "Acesso",
+   "x": 0.9259,
+   "y": 0.075,
+   "yawUp": -141.2,
+   "links": [
+    {
+     "to": "ex_R0010829",
+     "yaw": -151.2,
+     "pitch": -26.7,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "ex_R0010843",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    },
+    {
+     "to": "ex_R0010808",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Access",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.00685,
+    0.00049,
+    0.00128,
+    0.99998
+   ],
+   "z": 1
+  },
+  "ex_R0010843": {
+   "floor": "ex",
+   "name": "Entrada exterior",
+   "x": 0.9473,
+   "y": 0.2062,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "ex_R0010836",
+     "yaw": null,
+     "pitch": null,
+     "place": "chao",
+     "icon": "circulo"
+    }
+   ],
+   "name_en": "Outdoor entrance",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.01471,
+    0.00206,
+    0.005,
+    0.99988
+   ],
+   "sun": {
+    "yaw": 59.5,
+    "pitch": 27.4
+   },
+   "z": 1
+  },
+  "ex_R0010857": {
+   "floor": "ex",
+   "name": "Vista do alto",
+   "x": 1.2236,
+   "y": 0.7837,
+   "yawUp": -92.8,
+   "links": [
+    {
+     "to": "p1_R0010550",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -169.2,
+     "pitch": 2.3,
+     "size": 0.7,
+     "arrive": {
+      "yaw": -30.1,
+      "pitch": -5.4,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "View from above",
+   "infos": [],
+   "minPitch": -74,
+   "sun": {
+    "yaw": -102.7,
+    "pitch": 32.3
+   },
+   "view": {
+    "yaw": -164.8,
+    "pitch": 1.1,
+    "fov": 74
+   },
+   "level": [
+    0.00343,
+    0.00019,
+    0.00062,
+    0.99999
+   ],
+   "z": 1,
+   "yawLim": {
+    "c": -167,
+    "w": 250
+   }
+  },
+  "ex_R0010864": {
+   "floor": "ex",
+   "name": "Recreio",
+   "x": 0.7123,
+   "y": 0.8875,
+   "yawUp": -174.1,
+   "links": [
+    {
+     "to": "ex_R0010808",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Playground",
+   "infos": [],
+   "minPitch": -74,
+   "z": 0
+  },
+  "ex_R0010871": {
+   "floor": "ex",
+   "name": "Recreio",
+   "x": 0.584,
+   "y": -0.0938,
+   "yawUp": 138.1,
+   "links": [
+    {
+     "to": "p2_R0010668",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": -41.6,
+     "pitch": 25.7,
+     "size": 0.65
+    },
+    {
+     "to": "p1_R0010626",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": -17.1,
+     "pitch": 0.8
+    },
+    {
+     "to": "ex_R0010829",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -150.9,
+     "pitch": -23.6,
+     "size": 0.7
+    },
+    {
+     "to": "ex_R0010822",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -76.6,
+     "pitch": -47.1,
+     "size": 0.4
+    },
+    {
+     "to": "ex_R0010836",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -81.9,
+     "pitch": -19.3
+    },
+    {
+     "to": "p0_R0010759",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": 12.3,
+     "pitch": -12.2,
+     "size": 0.4
+    },
+    {
+     "to": "p0_R0010731",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": -39.4,
+     "pitch": -19.3,
+     "size": 0.55
+    },
+    {
+     "to": "ex_R0010815",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": 114.9,
+      "pitch": -5.7,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Playground",
+   "infos": [],
+   "minPitch": -74,
+   "sun": {
+    "yaw": 152.5,
+    "pitch": 26.1
+   },
+   "z": 0
+  },
+  "p0_R0010703": {
+   "floor": "p0",
+   "name": "Sala de atividades",
+   "x": 0.35722292119409815,
+   "y": 0.8761583192646782,
+   "yawUp": -66.4,
+   "links": [
+    {
+     "to": "p0_R0010717",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -57.1,
+     "pitch": -19.2,
+     "arrive": {
+      "yaw": 44,
+      "pitch": 0.4,
+      "fov": 75
+     }
+    },
+    {
+     "to": "ex_R0010808",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": -5.6,
+     "pitch": -5.4,
+     "size": 0.7
+    }
+   ],
+   "name_en": "Activity room",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.00571,
+    0.00259,
+    0.01049,
+    0.99993
+   ]
+  },
+  "p0_R0010710": {
+   "floor": "p0",
+   "name": "Hall da árvore",
+   "x": 0.37,
+   "y": 0.53,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "p0_R0010766",
+     "yaw": null,
+     "pitch": null,
+     "place": "suspenso",
+     "icon": "porta"
+    }
+   ],
+   "name_en": "Tree hall",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p0_R0010717": {
+   "floor": "p0",
+   "name": "Hall da árvore",
+   "x": 0.3967516870639369,
+   "y": 0.5184018007878447,
+   "yawUp": 25,
+   "links": [
+    {
+     "to": "p0_R0010724",
+     "yaw": 117.2,
+     "pitch": -34.2,
+     "place": "chao",
+     "icon": "circulo"
+    },
+    {
+     "to": "p0_R0010759",
+     "yaw": -3.8,
+     "pitch": -1,
+     "place": "suspenso",
+     "icon": "porta",
+     "size": 0.9
+    },
+    {
+     "to": "p0_R0010766",
+     "place": "suspenso",
+     "icon": "wc",
+     "yaw": -106.6,
+     "pitch": 1.5,
+     "size": 0.75
+    },
+    {
+     "to": "p0_R0010703",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": -149.8,
+     "pitch": -33.8,
+     "size": 0.9,
+     "arrive": {
+      "yaw": 119.7,
+      "pitch": -18.2,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010570",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": -86.1,
+     "pitch": 10.3,
+     "arrive": {
+      "yaw": -159.9,
+      "pitch": -3.4,
+      "fov": 75
+     },
+     "size": 0.9
+    },
+    {
+     "to": "p1_R0010556",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Tree hall",
+   "infos": [],
+   "minPitch": -74,
+   "view": {
+    "yaw": 57.5,
+    "pitch": 0.9,
+    "fov": 75
+   },
+   "level": [
+    0.00536,
+    -0.00033,
+    0.00446,
+    0.99998
+   ]
+  },
+  "p0_R0010724": {
+   "floor": "p0",
+   "name": "Corredor",
+   "x": 0.47997826832894885,
+   "y": 0.5112174076158319,
+   "yawUp": -95.8,
+   "links": [
+    {
+     "to": "p0_R0010717",
+     "yaw": -163,
+     "pitch": -28.9,
+     "place": "chao",
+     "icon": "circulo",
+     "arrive": {
+      "yaw": -49.8,
+      "pitch": 1.9,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p0_R0010731",
+     "yaw": -1.8,
+     "pitch": -2.8,
+     "place": "suspenso",
+     "icon": "porta"
+    }
+   ],
+   "name_en": "Corridor",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p0_R0010731": {
+   "floor": "p0",
+   "name": "Sala de brincar",
+   "x": 0.6675969346906097,
+   "y": 0.5220033764772087,
+   "yawUp": 43,
+   "links": [
+    {
+     "to": "p0_R0010724",
+     "yaw": 6,
+     "pitch": -4.9,
+     "place": "suspenso",
+     "icon": "seta"
+    },
+    {
+     "to": "p0_R0010738",
+     "yaw": 57.4,
+     "pitch": -12.2,
+     "place": "chao",
+     "icon": "circulo",
+     "size": 1.7
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 68.1,
+     "pitch": -1.4,
+     "size": 0.4
+    },
+    {
+     "to": "ex_R0010815",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": -99.3,
+      "pitch": -2.7,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Playroom",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    0.00518,
+    -5e-05,
+    0.0091,
+    0.99995
+   ]
+  },
+  "p0_R0010738": {
+   "floor": "p0",
+   "name": "Sala de aula",
+   "x": 0.7276220976781426,
+   "y": 0.32991933971112364,
+   "yawUp": 89.9,
+   "links": [
+    {
+     "to": "p0_R0010731",
+     "yaw": -75.7,
+     "pitch": -15.7,
+     "place": "chao",
+     "icon": "circulo"
+    }
+   ],
+   "name_en": "Classroom",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.00201,
+    0.00148,
+    0.01196,
+    0.99993
+   ]
+  },
+  "p0_R0010759": {
+   "floor": "p0",
+   "name": "Sala da palmeira",
+   "x": 0.3938236303328377,
+   "y": 0.3035077846557869,
+   "yawUp": 143,
+   "links": [
+    {
+     "to": "p0_R0010717",
+     "yaw": -37.6,
+     "pitch": -15.5,
+     "place": "chao",
+     "icon": "circulo",
+     "size": 1.35,
+     "arrive": {
+      "yaw": 172.3,
+      "pitch": -5.6,
+      "fov": 75
+     }
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "circulo",
+     "yaw": 136,
+     "pitch": -5.4,
+     "size": 0.75
+    },
+    {
+     "to": "ex_R0010815",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": -126.5,
+      "pitch": -0.5,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Palm tree room",
+   "infos": [],
+   "minPitch": -74,
+   "level": [
+    -0.01315,
+    0.00207,
+    0.00833,
+    0.99988
+   ]
+  },
+  "p0_R0010766": {
+   "floor": "p0",
+   "name": "Casa de banho",
+   "x": 0.3118380418620611,
+   "y": 0.7008816357156256,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "p0_R0010710",
+     "yaw": null,
+     "pitch": null,
+     "place": "suspenso",
+     "icon": "porta"
+    },
+    {
+     "to": "p0_R0010717",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": 57.5,
+      "pitch": 0.9,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Toilet",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010550": {
+   "floor": "p1",
+   "name": "Entrada",
+   "x": 0.7163378294606785,
+   "y": 0.5115032544878167,
+   "yawUp": 63.1,
+   "links": [
+    {
+     "to": "p1_R0010556",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -21.1,
+     "pitch": -17.9,
+     "size": 1.15,
+     "poly": [
+      [
+       -34.43,
+       8.62
+      ],
+      [
+       -8.67,
+       8.34
+      ],
+      [
+       -9.33,
+       -28.11
+      ],
+      [
+       -34.07,
+       -26.77
+      ]
+     ]
+    },
+    {
+     "to": "ex_R0010857",
+     "place": "suspenso",
+     "icon": "inicio",
+     "yaw": 164.8,
+     "pitch": 19.3,
+     "size": 0.5,
+     "arrive": {
+      "yaw": -164.8,
+      "pitch": 1.1,
+      "fov": 74
+     }
+    }
+   ],
+   "name_en": "Entrance",
+   "level": [
+    -0.01279,
+    -0.00019,
+    0.01474,
+    0.99981
+   ],
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010556": {
+   "floor": "p1",
+   "name": "Hall de entrada",
+   "x": 0.5258224492849661,
+   "y": 0.49452739584701094,
+   "yawUp": 85.7,
+   "links": [
+    {
+     "to": "p1_R0010550",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -178.5,
+     "pitch": -19.4,
+     "size": 0.95,
+     "arrive": {
+      "yaw": 171.1,
+      "pitch": -8,
+      "fov": 75
+     },
+     "poly": [
+      [
+       173.54,
+       7.74
+      ],
+      [
+       -171.19,
+       7.53
+      ],
+      [
+       -171.86,
+       -23.25
+      ],
+      [
+       173.02,
+       -23.65
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010619",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": 91.9,
+     "pitch": -32.5,
+     "rot": -45,
+     "size": 0.95,
+     "arrive": {
+      "yaw": -36.7,
+      "pitch": -11.2,
+      "fov": 75
+     },
+     "poly": [
+      [
+       75.93,
+       20.1
+      ],
+      [
+       114.53,
+       19.53
+      ],
+      [
+       115.28,
+       -35.99
+      ],
+      [
+       114.3,
+       -49.66
+      ],
+      [
+       77.68,
+       -51.86
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010570",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 7.2,
+     "pitch": -24.3,
+     "arrive": {
+      "yaw": 7,
+      "pitch": -7.1,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010584",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 6.1,
+     "pitch": -4.7,
+     "size": 0.5,
+     "arrive": {
+      "yaw": -9.6,
+      "pitch": -12.3,
+      "fov": 75
+     },
+     "poly": [
+      [
+       2.02,
+       4.92
+      ],
+      [
+       11.77,
+       4.77
+      ],
+      [
+       11.12,
+       -15.64
+      ],
+      [
+       1.98,
+       -16.01
+      ]
+     ]
+    },
+    {
+     "to": "p2_R0010633",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": -35.5,
+     "pitch": -18.1,
+     "size": 0.8,
+     "poly": [
+      [
+       -14.21,
+       24.38
+      ],
+      [
+       -14.89,
+       13.25
+      ],
+      [
+       -27.58,
+       -4.15
+      ],
+      [
+       -27.62,
+       -31.23
+      ],
+      [
+       -46.57,
+       -31.72
+      ],
+      [
+       -45.35,
+       -21.35
+      ],
+      [
+       -40.68,
+       -7.76
+      ],
+      [
+       -31.98,
+       4.04
+      ]
+     ]
+    },
+    {
+     "to": "p2_R0010640",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": -95.8,
+     "pitch": -5.7,
+     "size": 0.8,
+     "poly": [
+      [
+       -104.46,
+       7.4
+      ],
+      [
+       -86.28,
+       7.46
+      ],
+      [
+       -86.44,
+       -12.97
+      ],
+      [
+       -104.98,
+       -11.8
+      ]
+     ]
+    },
+    {
+     "to": "p0_R0010717",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": -95.8,
+     "pitch": -22.5,
+     "size": 0.75,
+     "rot": 180,
+     "poly": [
+      [
+       -106.11,
+       -31.83
+      ],
+      [
+       -86.96,
+       -33.01
+      ],
+      [
+       -86.52,
+       -15.35
+      ],
+      [
+       -105.14,
+       -14.81
+      ]
+     ]
+    }
+   ],
+   "name_en": "Entrance hall",
+   "level": [
+    -0.00287,
+    -0.00063,
+    0.02321,
+    0.99973
+   ],
+   "infos": [],
+   "minPitch": -75
+  },
+  "p1_R0010570": {
+   "floor": "p1",
+   "name": "Receção",
+   "x": 0.40065945576195466,
+   "y": 0.49501978953686854,
+   "yawUp": 100.7,
+   "links": [
+    {
+     "to": "p1_R0010556",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -169.6,
+     "pitch": -25.7,
+     "poly": [
+      [
+       9.55,
+       10.77
+      ],
+      [
+       23.07,
+       8.36
+      ],
+      [
+       23.74,
+       -19.39
+      ],
+      [
+       8.36,
+       -22.64
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010584",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 16.7,
+     "pitch": -17.8,
+     "size": 1.05,
+     "arrive": {
+      "yaw": -9.6,
+      "pitch": -12.3,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p0_R0010717",
+     "place": "chao",
+     "icon": "escada",
+     "yaw": 23.3,
+     "pitch": -38.3,
+     "size": 0.75,
+     "arrive": {
+      "yaw": 57.5,
+      "pitch": 0.9,
+      "fov": 75
+     },
+     "poly": [
+      [
+       11.69,
+       -31.15
+      ],
+      [
+       32.18,
+       -29.36
+      ],
+      [
+       41.46,
+       -43.22
+      ],
+      [
+       6.05,
+       -46.97
+      ]
+     ]
+    }
+   ],
+   "name_en": "Reception",
+   "level": [
+    -0.00797,
+    0.00324,
+    -0.00148,
+    0.99996
+   ],
+   "infos": [],
+   "view": {
+    "yaw": -15.2,
+    "pitch": -4.7,
+    "fov": 75
+   },
+   "minPitch": -74
+  },
+  "p1_R0010584": {
+   "floor": "p1",
+   "name": "Casas de banho",
+   "x": 0.16494410123768197,
+   "y": 0.46051002607341823,
+   "yawUp": 15,
+   "links": [
+    {
+     "to": "p1_R0010570",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 109.3,
+     "pitch": -20.7,
+     "arrive": {
+      "yaw": -150.5,
+      "pitch": -1.1,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010556",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 109.6,
+     "pitch": -12
+    },
+    {
+     "to": "p1_R0010773",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 13.1,
+     "pitch": -20.2,
+     "size": 1.35,
+     "arrive": {
+      "yaw": 136.8,
+      "pitch": -4.8,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010780",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 10.6,
+     "pitch": -11.9,
+     "size": 0.7,
+     "arrive": {
+      "yaw": 79.2,
+      "pitch": -7.4,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Toilets",
+   "level": [
+    -0.00501,
+    0.00044,
+    0.01671,
+    0.99985
+   ],
+   "infos": [],
+   "view": {
+    "yaw": -28,
+    "pitch": -15.6,
+    "fov": 75
+   },
+   "minPitch": -74
+  },
+  "p1_R0010591": {
+   "floor": "p1",
+   "name": "Corredor",
+   "x": 0.2,
+   "y": 0.52,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "p1_R0010598",
+     "yaw": null,
+     "pitch": null,
+     "place": "suspenso",
+     "icon": "porta"
+    }
+   ],
+   "name_en": "Corridor",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010598": {
+   "floor": "p1",
+   "name": "Corredor",
+   "x": 0.24,
+   "y": 0.56,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "p1_R0010591",
+     "yaw": null,
+     "pitch": null,
+     "place": "suspenso",
+     "icon": "porta"
+    }
+   ],
+   "name_en": "Corridor",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010605": {
+   "floor": "p1",
+   "name": "Piscina",
+   "x": -0.0862,
+   "y": -0.1925,
+   "yawUp": 0.9,
+   "links": [
+    {
+     "to": "p1_R0010612",
+     "yaw": 160.6,
+     "pitch": -10.8,
+     "place": "suspenso",
+     "icon": "ginasio",
+     "arrive": {
+      "yaw": -8.5,
+      "pitch": 0.8,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010780",
+     "place": "suspenso",
+     "icon": "seta",
+     "yaw": 129.8,
+     "pitch": -6.1,
+     "size": 0.55,
+     "arrive": {
+      "yaw": -104.9,
+      "pitch": -15.2,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Swimming pool",
+   "level": [
+    -0.00685,
+    -0.00125,
+    -0.00045,
+    0.99998
+   ],
+   "infos": [],
+   "view": {
+    "yaw": 8.5,
+    "pitch": -6,
+    "fov": 75
+   },
+   "minPitch": -74
+  },
+  "p1_R0010612": {
+   "floor": "p1",
+   "name": "Ginásio",
+   "x": -0.0655,
+   "y": 0.28,
+   "yawUp": 163.2,
+   "links": [
+    {
+     "to": "p1_R0010605",
+     "yaw": -164.2,
+     "pitch": -6.5,
+     "place": "suspenso",
+     "icon": "piscina",
+     "arrive": {
+      "yaw": 8.5,
+      "pitch": -6,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010780",
+     "yaw": -114.7,
+     "pitch": -6,
+     "place": "suspenso",
+     "icon": "porta",
+     "size": 0.8,
+     "arrive": {
+      "yaw": -165.7,
+      "pitch": -16.9,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010787",
+     "place": "suspenso",
+     "icon": "informatica",
+     "yaw": -18.3,
+     "pitch": -0.2,
+     "size": 0.6,
+     "arrive": {
+      "yaw": 25.6,
+      "pitch": -11.5,
+      "fov": 71
+     }
+    },
+    {
+     "to": "ex_R0010794",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": null,
+     "pitch": null,
+     "arrive": {
+      "yaw": -118.2,
+      "pitch": -15.6,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Gym",
+   "level": [
+    -0.00348,
+    7e-05,
+    0.00027,
+    0.99999
+   ],
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010619": {
+   "floor": "p1",
+   "name": "Sala de aula",
+   "x": 0.3876894465701888,
+   "y": 0.3029393558552644,
+   "yawUp": -18.9,
+   "links": [
+    {
+     "to": "p1_R0010626",
+     "yaw": -16.9,
+     "pitch": -15.4,
+     "place": "suspenso",
+     "icon": "porta",
+     "size": 0.8,
+     "poly": [
+      [
+       -9.6,
+       -1.42
+      ],
+      [
+       -10.8,
+       -31.53
+      ],
+      [
+       -23.97,
+       -30.42
+      ],
+      [
+       -24.18,
+       -1.46
+      ]
+     ],
+     "arrive": {
+      "yaw": -28.3,
+      "pitch": 0.9,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010556",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": 130.7,
+     "pitch": -27.7,
+     "rot": 45,
+     "size": 0.7,
+     "poly": [
+      [
+       131.35,
+       2.4
+      ],
+      [
+       141.88,
+       1.72
+      ],
+      [
+       140.89,
+       -26.47
+      ],
+      [
+       132.23,
+       -31.39
+      ],
+      [
+       123.49,
+       -27
+      ],
+      [
+       131.42,
+       -22.04
+      ]
+     ]
+    }
+   ],
+   "name_en": "Classroom",
+   "level": [
+    -0.00554,
+    0.00081,
+    0.01803,
+    0.99982
+   ],
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010626": {
+   "floor": "p1",
+   "name": "Varanda",
+   "x": 0.3938938885444946,
+   "y": 0.1483042899214046,
+   "yawUp": -27.5,
+   "links": [
+    {
+     "to": "p1_R0010619",
+     "yaw": 164.2,
+     "pitch": -15.6,
+     "place": "suspenso",
+     "icon": "porta",
+     "arrive": {
+      "yaw": 167.2,
+      "pitch": -15.5,
+      "fov": 75
+     },
+     "size": 0.85,
+     "poly": [
+      [
+       148.08,
+       11.54
+      ],
+      [
+       -160.66,
+       8.14
+      ],
+      [
+       -157.98,
+       -39.82
+      ],
+      [
+       149.83,
+       -45.59
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010780",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -117.2,
+     "pitch": -0.9,
+     "arrive": {
+      "yaw": 11.2,
+      "pitch": -7,
+      "fov": 75
+     },
+     "size": 0.6,
+     "poly": [
+      [
+       -127.61,
+       7.99
+      ],
+      [
+       -112.74,
+       8.17
+      ],
+      [
+       -112.63,
+       -17.2
+      ],
+      [
+       -126.75,
+       -17.08
+      ]
+     ]
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "recreio",
+     "yaw": 6.2,
+     "pitch": 4.6,
+     "size": 0.75
+    }
+   ],
+   "name_en": "Balcony",
+   "infos": [],
+   "minPitch": -74,
+   "sun": {
+    "yaw": -50.2,
+    "pitch": 29.1
+   },
+   "level": [
+    -0.01208,
+    0.0019,
+    0.01302,
+    0.99984
+   ]
+  },
+  "p1_R0010773": {
+   "floor": "p1",
+   "name": "Corredor",
+   "x": 0.15951989055385735,
+   "y": 0.31434882106882256,
+   "yawUp": 155.7,
+   "links": [
+    {
+     "to": "p1_R0010584",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -27.7,
+     "pitch": -14.6,
+     "arrive": {
+      "yaw": 170.4,
+      "pitch": -4.2,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010780",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": 148.5,
+     "pitch": -25.2,
+     "arrive": {
+      "yaw": 79.2,
+      "pitch": -7.4,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Corridor",
+   "level": [
+    -0.00275,
+    0.0005,
+    0.02139,
+    0.99977
+   ],
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010780": {
+   "floor": "p1",
+   "name": "Varanda",
+   "x": 0.16827344434706398,
+   "y": 0.14743673913451258,
+   "yawUp": 138,
+   "links": [
+    {
+     "to": "p1_R0010612",
+     "yaw": 15.1,
+     "pitch": 4.5,
+     "place": "suspenso",
+     "icon": "ginasio",
+     "size": 0.75,
+     "arrive": {
+      "yaw": 53.9,
+      "pitch": -0.1,
+      "fov": 75
+     },
+     "poly": [
+      [
+       4.51,
+       14.74
+      ],
+      [
+       23.59,
+       14.47
+      ],
+      [
+       24.52,
+       -23.36
+      ],
+      [
+       5.28,
+       -23.47
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010773",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -85,
+     "pitch": -21.8,
+     "size": 1.3,
+     "arrive": {
+      "yaw": -21.8,
+      "pitch": -6.9,
+      "fov": 75
+     }
+    },
+    {
+     "to": "p1_R0010584",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -82.2,
+     "pitch": -10,
+     "arrive": {
+      "yaw": 170.4,
+      "pitch": -4.2,
+      "fov": 75
+     },
+     "poly": [
+      [
+       -86.45,
+       4.38
+      ],
+      [
+       -78.75,
+       4.75
+      ],
+      [
+       -77.94,
+       -10.85
+      ],
+      [
+       -85.13,
+       -11.17
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010626",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -160.2,
+     "pitch": -14.1,
+     "size": 1.35,
+     "poly": [
+      [
+       -170.92,
+       15.06
+      ],
+      [
+       -150.74,
+       13.69
+      ],
+      [
+       -149.54,
+       -37.3
+      ],
+      [
+       -170.22,
+       -36.71
+      ]
+     ]
+    },
+    {
+     "to": "p1_R0010605",
+     "place": "suspenso",
+     "icon": "piscina",
+     "yaw": 58.7,
+     "pitch": 4.5,
+     "size": 0.8,
+     "arrive": {
+      "yaw": 8.5,
+      "pitch": -6,
+      "fov": 75
+     },
+     "poly": [
+      [
+       38.93,
+       12.41
+      ],
+      [
+       60.85,
+       16.52
+      ],
+      [
+       70.8,
+       9.06
+      ],
+      [
+       71,
+       -16.58
+      ],
+      [
+       57.3,
+       -21.61
+      ],
+      [
+       44.56,
+       -7.22
+      ]
+     ]
+    }
+   ],
+   "name_en": "Balcony",
+   "level": [
+    -0.00316,
+    -0.00136,
+    0.00812,
+    0.99996
+   ],
+   "infos": [],
+   "minPitch": -74
+  },
+  "p1_R0010787": {
+   "floor": "p1",
+   "name": "Sala de informática",
+   "x": -0.0962,
+   "y": 0.64,
+   "yawUp": -172.1,
+   "links": [
+    {
+     "to": "p1_R0010612",
+     "place": "suspenso",
+     "icon": "ginasio",
+     "yaw": -173.6,
+     "pitch": 1,
+     "arrive": {
+      "yaw": 177.6,
+      "pitch": -8,
+      "fov": 75
+     }
+    },
+    {
+     "to": "ex_R0010794",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": -173.6,
+     "pitch": -10.6,
+     "arrive": {
+      "yaw": -118.2,
+      "pitch": -15.6,
+      "fov": 75
+     }
+    }
+   ],
+   "name_en": "Computer room",
+   "infos": [],
+   "view": {
+    "yaw": 25.6,
+    "pitch": -11.5,
+    "fov": 71
+   },
+   "minPitch": -74
+  },
+  "p1_R0010801": {
+   "floor": "p1",
+   "name": "Sala de atividades",
+   "x": null,
+   "y": null,
+   "yawUp": null,
+   "links": [],
+   "name_en": "Activity room",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010633": {
+   "floor": "p2",
+   "name": "Toddlers",
+   "x": 0.5874349739895959,
+   "y": 0.5808073229291717,
+   "yawUp": 89.3,
+   "links": [
+    {
+     "to": "p1_R0010556",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": 121.3,
+     "pitch": -29.2,
+     "size": 0.85
+    },
+    {
+     "to": "p2_R0010654",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": -119,
+     "pitch": -28.3,
+     "rot": 90
+    },
+    {
+     "to": "p2_R0010682",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": 37.4,
+     "pitch": -23.9,
+     "rot": -90
+    }
+   ],
+   "name_en": "Toddlers",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010640": {
+   "floor": "p2",
+   "name": "Toddlers",
+   "x": 0.52,
+   "y": 0.58,
+   "yawUp": null,
+   "links": [
+    {
+     "to": "p1_R0010556",
+     "place": "suspenso",
+     "icon": "escada",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Toddlers",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010647": {
+   "floor": "p2",
+   "name": "Casa de banho",
+   "x": 0.9139093137254902,
+   "y": 0.6476543742496998,
+   "yawUp": null,
+   "links": [],
+   "name_en": "Toilet",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010654": {
+   "floor": "p2",
+   "name": "Sala de aula",
+   "x": 0.7362945178071229,
+   "y": 0.7884903961584634,
+   "yawUp": -57.8,
+   "links": [
+    {
+     "to": "p2_R0010633",
+     "place": "chao",
+     "icon": "seta",
+     "yaw": -66.3,
+     "pitch": -32.3,
+     "size": 0.95
+    }
+   ],
+   "name_en": "Classroom",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010661": {
+   "floor": "p2",
+   "name": "Sala de aula",
+   "x": 0.60984393757503,
+   "y": 0.7872899159663865,
+   "yawUp": 125.5,
+   "links": [
+    {
+     "to": "p2_R0010682",
+     "place": "chao",
+     "icon": "circulo",
+     "yaw": -155.4,
+     "pitch": -25.1
+    },
+    {
+     "to": "p2_R0010675",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -85.3,
+     "pitch": -9.9
+    }
+   ],
+   "name_en": "Classroom",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010668": {
+   "floor": "p2",
+   "name": "Varanda",
+   "x": 0.25290116046418565,
+   "y": 0.9385504201680672,
+   "yawUp": -93.1,
+   "links": [
+    {
+     "to": "p2_R0010682",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -107.4,
+     "pitch": -10
+    },
+    {
+     "to": "p2_R0010675",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -1.2,
+     "pitch": -2.1
+    },
+    {
+     "to": "ex_R0010871",
+     "place": "suspenso",
+     "icon": "drone",
+     "yaw": 99.9,
+     "pitch": -4.2
+    }
+   ],
+   "name_en": "Balcony",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010675": {
+   "floor": "p2",
+   "name": "Varanda",
+   "x": 0.7394957983193278,
+   "y": 0.9505552220888356,
+   "yawUp": -92.3,
+   "links": [
+    {
+     "to": "p2_R0010668",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": 155,
+     "pitch": -7.9
+    },
+    {
+     "to": "p2_R0010661",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -123.1,
+     "pitch": -15.9
+    }
+   ],
+   "name_en": "Balcony",
+   "infos": [],
+   "minPitch": -74
+  },
+  "p2_R0010682": {
+   "floor": "p2",
+   "name": "Sala de aula",
+   "x": 0.2849139655862345,
+   "y": 0.7584783913565426,
+   "yawUp": 48.6,
+   "links": [
+    {
+     "to": "p2_R0010668",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": -123.8,
+     "pitch": -9.9
+    },
+    {
+     "to": "p2_R0010633",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": 53.3,
+     "pitch": -3.9
+    },
+    {
+     "to": "p2_R0010661",
+     "place": "suspenso",
+     "icon": "porta",
+     "yaw": null,
+     "pitch": null
+    }
+   ],
+   "name_en": "Classroom",
+   "infos": [],
+   "minPitch": -74
+  }
+ },
+ "intro": "ex_R0010857",
+ "version": 3,
+ "base": "c1795906439",
+ "savedAt": 1796247592327,
+ "transition": "caminhar",
+ "site": {
+  "level": 520,
+  "floors": {
+   "p0": {
+    "m": [
+     0.97,
+     0,
+     0,
+     0.971,
+     -6.38,
+     38.12
+    ],
+    "z": 0,
+    "rot": 0
+   },
+   "p1": {
+    "m": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "z": 1,
+    "rot": 0
+   },
+   "p2": {
+    "m": [
+     -0.95,
+     0,
+     0,
+     -0.965,
+     1098,
+     1678
+    ],
+    "z": 2,
+    "rot": 180
+   },
+   "ex": {
+    "m": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "z": 0,
+    "rot": 0
+   }
+  },
+  "ground": [
+   {
+    "t": "relva",
+    "n": "Recreio",
+    "pts": [
+     [
+      406,
+      -407
+     ],
+     [
+      1333,
+      -407
+     ],
+     [
+      1333,
+      201
+     ],
+     [
+      406,
+      201
+     ]
+    ]
+   },
+   {
+    "t": "relva",
+    "n": "Recreio",
+    "pts": [
+     [
+      748,
+      1238
+     ],
+     [
+      1247,
+      1238
+     ],
+     [
+      1247,
+      1666
+     ],
+     [
+      748,
+      1666
+     ]
+    ]
+   },
+   {
+    "t": "jardim",
+    "n": "Jardim",
+    "pts": [
+     [
+      748,
+      1666
+     ],
+     [
+      1219,
+      1666
+     ],
+     [
+      1219,
+      1912
+     ],
+     [
+      748,
+      1912
+     ]
+    ]
+   },
+   {
+    "t": "jardim",
+    "n": "Horta",
+    "pts": [
+     [
+      -164,
+      1304
+     ],
+     [
+      221,
+      1304
+     ],
+     [
+      221,
+      1567
+     ],
+     [
+      -164,
+      1567
+     ]
+    ]
+   },
+   {
+    "t": "edif",
+    "n": "Piscina",
+    "pts": [
+     [
+      -292,
+      -687
+     ],
+     [
+      107,
+      -687
+     ],
+     [
+      107,
+      20
+     ],
+     [
+      -292,
+      20
+     ]
+    ]
+   },
+   {
+    "t": "edif",
+    "n": "Ginásio",
+    "pts": [
+     [
+      -263,
+      20
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      22,
+      843
+     ],
+     [
+      -263,
+      843
+     ]
+    ]
+   },
+   {
+    "t": "edif",
+    "n": "Informática",
+    "pts": [
+     [
+      -263,
+      843
+     ],
+     [
+      8,
+      843
+     ],
+     [
+      8,
+      1172
+     ],
+     [
+      -263,
+      1172
+     ]
+    ]
+   },
+   {
+    "t": "rua",
+    "n": "Rua",
+    "pts": [
+     [
+      1350,
+      -750
+     ],
+     [
+      1650,
+      -750
+     ],
+     [
+      1650,
+      1950
+     ],
+     [
+      1350,
+      1950
+     ]
+    ]
+   }
+  ]
+ },
+ "cam": {
+  "fov": 87,
+  "fovMob": 95,
+  "drag": 1.4
+ }
+}
