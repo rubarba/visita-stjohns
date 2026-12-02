@@ -220,6 +220,14 @@ body:not(.local) #more #bEdit{display:none!important}
 body.strip #cap{bottom:250px}body.strip #map{opacity:0;pointer-events:none}body.strip #capBg{height:340px}
 body.strip #bSp{background:var(--red)!important;color:#fff!important}
 @media(max-width:700px){#strip{left:8px;right:8px;bottom:66px;padding:8px}#strip .sa{display:none}#strip .th{width:112px}#strip .th img{height:62px}body.strip #cap{bottom:auto;top:auto}}
+
+/* botões em cima à direita, sempre; faixa encostada em baixo */
+#actions{top:26px;bottom:auto!important;right:20px;align-items:flex-start}
+#more{bottom:auto!important;top:54px;transform-origin:top right}
+#strip{bottom:16px}
+body.strip #cap{bottom:175px}body.strip #capBg{height:300px}
+body.editing #edit{top:84px;max-height:calc(100vh - 104px)}
+@media(max-width:700px){#actions{top:12px;right:8px}#brand>div{display:none}#strip{bottom:8px}body.strip #cap{bottom:150px}body.editing #edit{top:auto}}
 </style>
 </head>
 <body>
@@ -1074,7 +1082,7 @@ async function buildStrip() {
   const stops = guideStops(), rest = [...tourOrder(), ...Object.keys(T.scenes)].filter((i, k, a) => a.indexOf(i) === k && !stops.includes(i));
   const all = [...stops, ...rest].filter(i => T.scenes[i]);
   const ok = await Promise.all(all.map(i => hasMax(i)));
-  const flo = []; all.forEach(i => { const f = T.scenes[i].floor; if (!flo.includes(f)) flo.push(f); });
+  const flo = []; all.forEach(i => { const f = T.scenes[i].floor; if (!flo.includes(f)) flo.push(f); }); if (flo.includes('ex')) { flo.splice(flo.indexOf('ex'), 1); flo.push('ex'); }
   stripIds = flo.flatMap(f => all.filter((i, k) => ok[k] && T.scenes[i].floor === f));
   let html = '', fl0 = null;
   stripIds.forEach(i => { const f = T.scenes[i].floor; if (f !== fl0) { html += (fl0 ? '</div></div>' : '') + `<div class="grp"><b>${esc(fl(f))}</b><div class="row">`; fl0 = f; } html += `<button class="th${i === cur ? ' cur' : ''}" data-id="${esc(i)}"><img data-src="thumbs/${esc(i)}.jpg" alt=""><span>${esc(nm(i))}</span></button>`; });
