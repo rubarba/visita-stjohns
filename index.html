@@ -202,6 +202,24 @@ body.guiding #cap{bottom:80px}#cap .x{position:absolute;top:6px;right:6px;width:
 @media(max-width:700px){#actions{gap:6px}}
 body.editing #bEd2{background:var(--red)!important;color:#fff!important}
 body:not(.local) #more #bEdit{display:none!important}
+
+/* faixa de espaços (estilo Kuula) */
+#strip{position:fixed;left:16px;right:16px;bottom:74px;z-index:12;display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:rgba(13,73,133,.55);box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
+#strip.on{opacity:1;transform:none;pointer-events:auto}
+#strip .st{flex:1;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#strip .st::-webkit-scrollbar{display:none}#strip .st.dr{cursor:grabbing}
+#strip .grp{flex:none;display:flex;flex-direction:column;gap:5px}
+#strip .grp b{font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.8;padding-left:2px}
+#strip .row{display:flex;gap:8px}
+#strip .th{flex:none;width:140px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.25);color:#fff;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+#strip .th img{display:block;width:100%;height:78px;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+#strip .th span{display:block;font:600 12px/1.2 var(--sans);padding:5px 6px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#strip .th:hover{transform:translateY(-2px)}#strip .th.cur{border-color:var(--red)}
+#strip .sa{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+#strip .sa:hover{background:rgba(255,255,255,.3)}
+body.strip #cap{bottom:250px}body.strip #map{opacity:0;pointer-events:none}body.strip #capBg{height:340px}
+body.strip #bSp{background:var(--red)!important;color:#fff!important}
+@media(max-width:700px){#strip{left:8px;right:8px;bottom:66px;padding:8px}#strip .sa{display:none}#strip .th{width:112px}#strip .th img{height:62px}body.strip #cap{bottom:auto;top:auto}}
 </style>
 </head>
 <body>
@@ -237,6 +255,7 @@ body:not(.local) #more #bEdit{display:none!important}
   <div id="mapbox"></div>
 </div>
 <div id="hint" data-i="hint">Arraste para olhar à volta · toque nos círculos para avançar</div>
+<div id="strip" aria-hidden="true"><button class="sa" id="sPrev" aria-label="Anteriores">‹</button><div class="st" id="sTrack"></div><button class="sa" id="sNext" aria-label="Seguintes">›</button></div>
 <div id="cap" aria-live="polite"></div><div id="capBg"></div>
 <div id="guide" class="card"><button class="ic" id="gPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5.5v13L5.5 12z"/></svg></button><button class="ic" id="gPause" aria-label="Pausa"></button><button class="ic" id="gNext" aria-label="Seguinte"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><span id="gTxt">Visita guiada</span><span class="bar"><i id="gBar"></i></span><button id="gStop" data-i="stop">Parar</button></div>
 <div id="info" class="card" role="dialog" aria-live="polite"><button class="btn card icon x" id="infoX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="infoT"></h3><p id="infoP"></p></div>
@@ -297,7 +316,7 @@ function applyLang() {
   if (gyro) $('#hint').textContent = tr('hintGyro');
   if (T && cur) { ui(); buildHotspots(); }
 }
-function setLang(l) { LANG = l; try { localStorage.setItem('stj-lang', l); } catch (e) {} applyLang(); }
+function setLang(l) { LANG = l; try { localStorage.setItem('stj-lang', l); } catch (e) {} applyLang(); if (document.body.classList.contains('strip')) buildStrip(); }
 let T = null, cur = null, camYaw = 0, camPitch = -5, fov = 75, editing = false, selLink = null, mapFloor = 'p1';
 const blobCache = {};
 async function blobURL(p) { if (blobCache[p]) return blobCache[p]; const r = await fetch(p); if (!r.ok) throw new Error(p); const u = URL.createObjectURL(await r.blob()); blobCache[p] = u; return u; }
@@ -839,7 +858,7 @@ async function runGuide(g) {
   if (g === guide) { $('#guide').classList.remove('on'); document.body.classList.remove('guiding'); $('#bGuide').classList.remove('red'); guide = null; showCap(null, true); }
 }
 function startGuide() {
-  hideInfo(); closeDrawer(); hideCap(); stopNarr();
+  hideInfo(); closeDrawer(); stripOn(false); hideCap(); stopNarr();
   const stops = guideStops(); if (!stops.length) return;
   if (stops[0] !== T.start && T.scenes[T.start]) stops.unshift(T.start);
   guide = { stops, i: 0, paused: false, panning: false };
@@ -1019,6 +1038,7 @@ function ui() {
   mapFloor = s.floor; drawMap();
   if (editing) editPanel();
   document.querySelectorAll('.tile').forEach(t => t.classList.toggle('cur', t.dataset.id === cur));
+  stripMark();
 }
 let pickFn = null, drawerMode = 'area';
 function drawer(pick) {
@@ -1047,13 +1067,40 @@ $('#bSpaces').onclick = () => { menu(false); openDrawer(); };
 function menu(v) { const m = $('#more'), b = $('#bMenu'); v = v ?? !m.classList.contains('open'); m.classList.toggle('open', v); b.classList.toggle('open', v); b.setAttribute('aria-expanded', v); m.setAttribute('aria-hidden', !v); }
 $('#bMenu').onclick = e => { e.stopPropagation(); menu(); };
 if (SRV) { $('#bEd2').style.display = ''; document.body.classList.add('local'); } $('#bEd2').onclick = e => { e.stopPropagation(); $('#bEdit').click(); };
-$('#bSp').onclick = e => { e.stopPropagation(); menu(false); openDrawer(); };
+$('#bSp').onclick = e => { e.stopPropagation(); menu(false); if (editing) openDrawer(); else stripOn(); };
+/* ---------- faixa de espaços ---------- */
+let stripIds = [];
+async function buildStrip() {
+  const stops = guideStops(), rest = [...tourOrder(), ...Object.keys(T.scenes)].filter((i, k, a) => a.indexOf(i) === k && !stops.includes(i));
+  const all = [...stops, ...rest].filter(i => T.scenes[i]);
+  const ok = await Promise.all(all.map(i => hasMax(i)));
+  const flo = []; all.forEach(i => { const f = T.scenes[i].floor; if (!flo.includes(f)) flo.push(f); });
+  stripIds = flo.flatMap(f => all.filter((i, k) => ok[k] && T.scenes[i].floor === f));
+  let html = '', fl0 = null;
+  stripIds.forEach(i => { const f = T.scenes[i].floor; if (f !== fl0) { html += (fl0 ? '</div></div>' : '') + `<div class="grp"><b>${esc(fl(f))}</b><div class="row">`; fl0 = f; } html += `<button class="th${i === cur ? ' cur' : ''}" data-id="${esc(i)}"><img data-src="thumbs/${esc(i)}.jpg" alt=""><span>${esc(nm(i))}</span></button>`; });
+  const tr = $('#sTrack'); tr.innerHTML = html + (fl0 ? '</div></div>' : '');
+  tr.querySelectorAll('img[data-src]').forEach(img => blobURL(img.dataset.src).then(u => img.src = u).catch(() => {}));
+  tr.querySelectorAll('.th').forEach(b => b.onclick = () => { if (tr.dataset.moved === '1') return; if (guide) stopGuide(); if (b.dataset.id !== cur) go(b.dataset.id); });
+  stripMark(true);
+}
+function stripMark(instant) { const tr = $('#sTrack'); if (!tr) return; let c = null; tr.querySelectorAll('.th').forEach(t => { const on = t.dataset.id === cur; t.classList.toggle('cur', on); if (on) c = t; }); if (c && $('#strip').classList.contains('on')) { const r = c.offsetLeft - (tr.clientWidth - c.offsetWidth) / 2; tr.scrollTo({ left: r, behavior: instant ? 'auto' : 'smooth' }); } }
+function stripOn(v) { const el = $('#strip'); v = v ?? !el.classList.contains('on'); el.classList.toggle('on', v); el.setAttribute('aria-hidden', !v); document.body.classList.toggle('strip', v); if (v) buildStrip(); }
+(() => {
+  const tr = $('#sTrack'); let d = null;
+  $('#sPrev').onclick = () => tr.scrollBy({ left: -tr.clientWidth * 0.8, behavior: 'smooth' });
+  $('#sNext').onclick = () => tr.scrollBy({ left: tr.clientWidth * 0.8, behavior: 'smooth' });
+  tr.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { tr.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; d = { x: e.clientX, l: tr.scrollLeft }; tr.dataset.moved = '0'; });
+  addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5) { tr.dataset.moved = '1'; tr.classList.add('dr'); } tr.scrollLeft = d.l - dx; });
+  addEventListener('pointerup', () => { if (!d) return; d = null; tr.classList.remove('dr'); setTimeout(() => tr.dataset.moved = '0', 0); });
+})();
+
 addEventListener('keydown', e => { if (SRV && e.shiftKey && (e.key === 'E' || e.key === 'e') && !(e.target.closest && e.target.closest('input,select,textarea'))) $('#bEdit').click(); });
 addEventListener('pointerdown', e => { if (!e.target.closest('#actions')) menu(false); }, true);
 
 $('#bClose').onclick = closeDrawer;
 $('#bFull').onclick = async () => { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch (e) {} };
-$('#bEdit').onclick = () => { menu(false); editing = !editing; document.body.classList.toggle('editing', editing); if (!editing) { gridOn = false; $('#grid').classList.remove('on'); } $('#edit').classList.toggle('on', editing); $('#bEdit').classList.toggle('red', editing); if (editing) editPanel(); };
+$('#bEdit').onclick = () => { menu(false); stripOn(false); editing = !editing; document.body.classList.toggle('editing', editing); if (!editing) { gridOn = false; $('#grid').classList.remove('on'); } $('#edit').classList.toggle('on', editing); $('#bEdit').classList.toggle('red', editing); if (editing) editPanel(); };
 
 /* ---------- edit mode ---------- */
 const ROTS = [[0, '↑ Em frente'], [45, '↗ Diagonal direita'], [90, '→ Direita'], [135, '↘ Trás, direita'], [180, '↓ Para trás'], [-135, '↙ Trás, esquerda'], [-90, '← Esquerda'], [-45, '↖ Diagonal esquerda']];
