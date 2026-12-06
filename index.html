@@ -228,6 +228,15 @@ body.strip #bSp{background:var(--red)!important;color:#fff!important}
 body.strip #cap{bottom:175px}body.strip #capBg{height:300px}
 body.editing #edit{top:84px;max-height:calc(100vh - 104px)}
 @media(max-width:700px){#actions{top:12px;right:8px}#brand>div{display:none}#strip{bottom:8px}body.strip #cap{bottom:150px}body.editing #edit{top:auto}}
+
+/* indicação para rodar 360° */
+#hint{opacity:0}
+#rot{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 22px 12px;border-radius:18px;background:rgba(13,73,133,.62);color:#fff;font:600 15px/1.2 var(--sans);text-shadow:0 1px 6px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .5s;z-index:9}
+#rot.on{opacity:1}
+#rot svg{width:84px;height:52px;animation:rotSway 2.2s ease-in-out infinite}
+@keyframes rotSway{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){#rot svg{animation:none}}
+@media(max-width:700px){#rot{font-size:14px;top:30%}}
 </style>
 </head>
 <body>
@@ -262,6 +271,7 @@ body.editing #edit{top:84px;max-height:calc(100vh - 104px)}
   <div class="tabs" id="tabs"></div>
   <div id="mapbox"></div>
 </div>
+<div id="rot" aria-hidden="true"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20c0-5 10.7-9 24-9s24 4 24 9-10.7 9-24 9"/><path d="M27 25l5 4-5 4"/><path class="h" d="M30 21v-7a2.5 2.5 0 0 1 5 0v6m0-2a2.5 2.5 0 0 1 5 0v3m0-1a2.5 2.5 0 0 1 5 0v5c0 5-3.5 9-9 9h-1c-3 0-5-1.5-6.5-4l-4-6.5a2.3 2.3 0 0 1 3.8-2.6L30 25" stroke-width="2" fill="rgba(13,73,133,.85)"/></svg><span id="rotT"></span></div>
 <div id="hint" data-i="hint">Arraste para olhar à volta · toque nos círculos para avançar</div>
 <div id="strip" aria-hidden="true"><button class="sa" id="sPrev" aria-label="Anteriores">‹</button><div class="st" id="sTrack"></div><button class="sa" id="sNext" aria-label="Seguintes">›</button></div>
 <div id="cap" aria-live="polite"></div><div id="capBg"></div>
@@ -296,8 +306,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const D2R = Math.PI / 180, norm = a => ((a % 360) + 540) % 360 - 180;
 const EYE = 1.5;
 const STR = {
-  pt: { subtitle: 'Visita virtual · Cascais', guided: 'Visita guiada', spaces: 'Espaços', book: 'Marcar visita', hint: 'Arraste para olhar à volta · toque nos círculos para avançar', hintGyro: 'Mova o telemóvel para olhar à volta', stop: 'Parar', map: 'Mapa', welcomeT: "Bem-vindos à St. John's School", welcomeP: 'Creche e jardim de infância internacional em Cascais. Explore a escola como se estivesse cá.', start: 'Começar visita', other: 'English', drawer: 'Espaços da escola', pick: 'Escolher o espaço a ligar', outdoor: 'Espaços exteriores: recreio, parque infantil e jardim.<br>Use “Espaços” para escolher.', loadErr: 'Não foi possível carregar a imagem.', captions: 'Legendas', share: 'Partilhar este espaço', langName: 'English', gyro: 'Mover o telemóvel', full: 'Ecrã inteiro', lorem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.', endT: 'Obrigado pela visita', endP: 'Gostávamos muito de o receber pessoalmente.', again: 'Ver outra vez', hintKb: 'Arraste ou use as setas · W / ↑ avança · S / ↓ recua', copied: 'Link deste espaço copiado', copyLink: 'Copie o link:', narrPlay: 'Ouvir', narrStop: 'Parar', noWay: 'Não há passagem nesta direção', noBack: 'Ainda não há para onde voltar', space: 'Espaço', floors: { p0: 'Piso 0', p1: 'Piso 1', p2: 'Piso 2', ex: 'Exterior' } },
-  en: { subtitle: 'Virtual tour · Cascais', guided: 'Guided tour', spaces: 'Spaces', book: 'Book a visit', hint: 'Drag to look around · tap the circles to move', hintGyro: 'Move your phone to look around', stop: 'Stop', map: 'Map', welcomeT: "Welcome to St. John's School", welcomeP: 'International nursery and kindergarten in Cascais. Explore the school as if you were here.', start: 'Start the tour', other: 'Português', drawer: 'School spaces', pick: 'Choose the space to link', outdoor: 'Outdoor spaces: playground, play park and garden.<br>Use “Spaces” to choose.', loadErr: 'The image could not be loaded.', captions: 'Captions', share: 'Share this space', langName: 'Português', gyro: 'Move your phone', full: 'Full screen', lorem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.', endT: 'Thank you for visiting', endP: 'We would love to welcome you in person.', again: 'Watch again', hintKb: 'Drag or use the arrows · W / ↑ forward · S / ↓ back', copied: 'Link to this space copied', copyLink: 'Copy the link:', narrPlay: 'Listen', narrStop: 'Stop', noWay: 'No way through in this direction', noBack: 'Nowhere to go back to yet', space: 'Space', floors: { p0: 'Floor 0', p1: 'Floor 1', p2: 'Floor 2', ex: 'Outdoors' } }
+  pt: { subtitle: 'Visita virtual · Cascais', guided: 'Visita guiada', spaces: 'Espaços', book: 'Marcar visita', hint: 'Arraste para olhar à volta · toque nos círculos para avançar', rotPC: 'Clique e arraste para rodar 360°', rotMob: 'Deslize para rodar 360°', hintGyro: 'Mova o telemóvel para olhar à volta', stop: 'Parar', map: 'Mapa', welcomeT: "Bem-vindos à St. John's School", welcomeP: 'Creche e jardim de infância internacional em Cascais. Explore a escola como se estivesse cá.', start: 'Começar visita', other: 'English', drawer: 'Espaços da escola', pick: 'Escolher o espaço a ligar', outdoor: 'Espaços exteriores: recreio, parque infantil e jardim.<br>Use “Espaços” para escolher.', loadErr: 'Não foi possível carregar a imagem.', captions: 'Legendas', share: 'Partilhar este espaço', langName: 'English', gyro: 'Mover o telemóvel', full: 'Ecrã inteiro', lorem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.', endT: 'Obrigado pela visita', endP: 'Gostávamos muito de o receber pessoalmente.', again: 'Ver outra vez', hintKb: 'Arraste ou use as setas · W / ↑ avança · S / ↓ recua', copied: 'Link deste espaço copiado', copyLink: 'Copie o link:', narrPlay: 'Ouvir', narrStop: 'Parar', noWay: 'Não há passagem nesta direção', noBack: 'Ainda não há para onde voltar', space: 'Espaço', floors: { p0: 'Piso 0', p1: 'Piso 1', p2: 'Piso 2', ex: 'Exterior' } },
+  en: { subtitle: 'Virtual tour · Cascais', guided: 'Guided tour', spaces: 'Spaces', book: 'Book a visit', hint: 'Drag to look around · tap the circles to move', rotPC: 'Click and drag to look around 360°', rotMob: 'Swipe to look around 360°', hintGyro: 'Move your phone to look around', stop: 'Stop', map: 'Map', welcomeT: "Welcome to St. John's School", welcomeP: 'International nursery and kindergarten in Cascais. Explore the school as if you were here.', start: 'Start the tour', other: 'Português', drawer: 'School spaces', pick: 'Choose the space to link', outdoor: 'Outdoor spaces: playground, play park and garden.<br>Use “Spaces” to choose.', loadErr: 'The image could not be loaded.', captions: 'Captions', share: 'Share this space', langName: 'Português', gyro: 'Move your phone', full: 'Full screen', lorem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.', endT: 'Thank you for visiting', endP: 'We would love to welcome you in person.', again: 'Watch again', hintKb: 'Drag or use the arrows · W / ↑ forward · S / ↓ back', copied: 'Link to this space copied', copyLink: 'Copy the link:', narrPlay: 'Listen', narrStop: 'Stop', noWay: 'No way through in this direction', noBack: 'Nowhere to go back to yet', space: 'Space', floors: { p0: 'Floor 0', p1: 'Floor 1', p2: 'Floor 2', ex: 'Outdoors' } }
 };
 let LANG = 'pt';
 try { LANG = localStorage.getItem('stj-lang') || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'); } catch (e) {}
@@ -642,6 +652,15 @@ function pick(e) {
   }
   return bd < (COARSE ? 90 : 70) ? best : null;
 }
+
+/* indicação para rodar: aparece em cada espaço até a pessoa mexer */
+let rotT = null, rotLearned = false;
+function rotShow() { if (rotLearned || editing || guide || gyro || !cur) return; $('#rotT').textContent = tr(matchMedia('(pointer:coarse)').matches ? 'rotMob' : 'rotPC'); $('#rot').classList.add('on'); clearTimeout(rotT); rotT = setTimeout(rotHide, 6000); }
+function rotHide() { clearTimeout(rotT); $('#rot').classList.remove('on'); }
+stage.addEventListener('pointerdown', rotHide, true);
+stage.addEventListener('pointermove', e => { if (e.buttons) { rotLearned = true; rotHide(); } });
+stage.addEventListener('wheel', rotHide, { passive: true });
+addEventListener('keydown', e => { if (/^(Arrow|a$|d$|w$|s$|A$|D$|W$|S$)/.test(e.key)) { rotLearned = true; rotHide(); } });
 stage.addEventListener('pointerdown', e => {
   if (transitioning) return;
   stage.setPointerCapture(e.pointerId); moved = 0; idle = 0; inertia = null; if (guide && !guide.paused) pauseGuide(true);
@@ -767,7 +786,7 @@ function frame(t) {
   kbVel += (kr * 85 - kbVel) * Math.min(1, dt * (kr ? 7 : 10)); if (Math.abs(kbVel) > 0.05 && !gyro) { camYaw += kbVel * dt; idle = 0; if (kr) kbT = t; }
   kbTarget = !COARSE && !editing && !transitioning && t - kbT < 3500 ? kbPick() : null;
   if (guide) guideTick(dt);
-  else if (!drag && !editing && !gyro) { idle++; if (idle > 600) camYaw += 0.03; }
+  
   if (gyro && ori) {
     const q = devQ(ori.a * D2R, ori.b * D2R, ori.g * D2R, scrAngle() * D2R);
     if (gyroOff == null) { const d = angles(new THREE.Vector3(0, 0, -1).applyQuaternion(q)); gyroOff = d.yaw - camYaw; }
@@ -866,7 +885,7 @@ async function runGuide(g) {
   if (g === guide) { $('#guide').classList.remove('on'); document.body.classList.remove('guiding'); $('#bGuide').classList.remove('red'); guide = null; showCap(null, true); }
 }
 function startGuide() {
-  hideInfo(); closeDrawer(); stripOn(false); hideCap(); stopNarr();
+  hideInfo(); closeDrawer(); stripOn(false); rotHide(); hideCap(); stopNarr();
   const stops = guideStops(); if (!stops.length) return;
   if (stops[0] !== T.start && T.scenes[T.start]) stops.unshift(T.start);
   guide = { stops, i: 0, paused: false, panning: false };
@@ -1047,6 +1066,7 @@ function ui() {
   if (editing) editPanel();
   document.querySelectorAll('.tile').forEach(t => t.classList.toggle('cur', t.dataset.id === cur));
   stripMark();
+  setTimeout(rotShow, 700);
 }
 let pickFn = null, drawerMode = 'area';
 function drawer(pick) {
